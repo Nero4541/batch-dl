@@ -82,7 +82,7 @@ export async function render(container) {
         <textarea id="s-cookie-fanbox" rows="2">${esc(settings.fanbox_cookie || "")}</textarea>
       </div>
       <div class="form-group">
-        <label>Fantia (_session_id=…)</label>
+        <label>Fantia (paste all cookies: _session_id=…; _nsfwjsconfirmed=…)</label>
         <textarea id="s-cookie-fantia" rows="2">${esc(settings.fantia_cookie || "")}</textarea>
       </div>
       <div class="form-group">
