@@ -27,7 +27,17 @@ def _build_config_args(settings: dict[str, str], platform: str) -> list[str]:
     cookie_key = f"{platform}_cookie"
     cookie = settings.get(cookie_key, "").strip()
     if cookie:
-        args += ["-o", f"extractor.{platform}.cookies={cookie}"]
+        # gallery-dl treats a string cookies value as a file path, not a cookie
+        # header. Parse "name=value; name2=value2" into a JSON dict so gallery-dl
+        # receives a dict and applies the cookies directly.
+        cookie_dict: dict[str, str] = {}
+        for part in cookie.split(";"):
+            part = part.strip()
+            if "=" in part:
+                k, _, v = part.partition("=")
+                cookie_dict[k.strip()] = v.strip()
+        if cookie_dict:
+            args += ["-o", f"extractor.{platform}.cookies={json.dumps(cookie_dict)}"]
 
     rate_key = f"rate_limit_{platform}" if platform in ("fanbox", "fantia") else "rate_limit_other"
     rate = settings.get(rate_key, "0").strip()
