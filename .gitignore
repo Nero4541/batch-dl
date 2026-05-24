@@ -1,0 +1,78 @@
+# ── Virtual environment ────────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Python cache ───────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# ── Build / packaging ──────────────────────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+MANIFEST
+
+# ── uv ────────────────────────────────────────────────────────────────────────
+# uv.lock is intentionally NOT ignored — commit it for reproducible installs
+
+# ── App data (user-specific, never commit) ────────────────────────────────────
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# ── gallery-dl user config ────────────────────────────────────────────────────
+gallery-dl.conf
+gallery-dl/
+.gallery-dl/
+
+# ── Downloaded media ───────────────────────────────────────────────────────────
+downloads/
+Downloads/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Environment / secrets ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ── PyInstaller ───────────────────────────────────────────────────────────────
+*.spec
+dist/
+*.manifest
+
+# ── Testing / coverage ────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/

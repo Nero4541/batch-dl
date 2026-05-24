@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch-DL</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside id="sidebar">
+  <div class="logo">Batch<span>-DL</span></div>
+  <nav id="nav">
+    <a href="#dashboard" class="nav-link" data-page="dashboard">
+      <span class="icon">⊞</span> Dashboard
+    </a>
+    <a href="#creators" class="nav-link" data-page="creators">
+      <span class="icon">♦</span> Creators
+    </a>
+    <a href="#scan" class="nav-link" data-page="scan">
+      <span class="icon">◎</span> Scan
+    </a>
+    <a href="#downloads" class="nav-link" data-page="downloads">
+      <span class="icon">↓</span> Downloads
+    </a>
+    <a href="#crosscheck" class="nav-link" data-page="crosscheck">
+      <span class="icon">✓</span> Cross-check
+    </a>
+    <a href="#settings" class="nav-link" data-page="settings">
+      <span class="icon">⚙</span> Settings
+    </a>
+  </nav>
+  <div id="ws-status">
+    <div class="dot"></div>
+    <span id="ws-label">Connecting…</span>
+  </div>
+</aside>
+
+<!-- Main -->
+<div id="main">
+  <div id="topbar">
+    <h1 id="page-title">Dashboard</h1>
+    <div id="topbar-actions"></div>
+  </div>
+  <div id="page"></div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
