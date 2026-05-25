@@ -31,12 +31,19 @@ A web-based gallery-dl manager with a dark-themed browser UI. Scan creators on P
 ## Requirements
 
 - [Python 3.11+](https://python.org)
-- [uv](https://github.com/astral-sh/uv) — fast Python package manager
+- [uv](https://github.com/astral-sh/uv) *(optional, recommended)* — faster installs; falls back to `pip` automatically
 - [gallery-dl](https://github.com/mikf/gallery-dl) — installed automatically as a dependency
 
 ---
 
 ## Setup
+
+### Clone the repository
+
+```bash
+git clone https://github.com/Nero4541/Batch-DL.git
+cd Batch-DL
+```
 
 ### First time
 
@@ -44,13 +51,18 @@ A web-based gallery-dl manager with a dark-themed browser UI. Scan creators on P
 setup.bat
 ```
 
-This creates a `.venv` virtual environment and installs all dependencies via `uv`.
+This creates a `.venv` virtual environment and installs all dependencies. If `uv` is installed it will be used automatically; otherwise it falls back to `python -m venv` + `pip`.
 
 On Linux / macOS:
 
 ```bash
+# with uv (recommended)
 uv venv --python 3.11
-uv pip install -e .
+uv pip install fastapi "uvicorn[standard]" aiosqlite aiofiles python-multipart gallery-dl curl-cffi keyring
+
+# without uv
+python3 -m venv .venv
+.venv/bin/pip install fastapi "uvicorn[standard]" aiosqlite aiofiles python-multipart gallery-dl curl-cffi keyring
 ```
 
 ### Running
