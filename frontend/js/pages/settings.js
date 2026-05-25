@@ -74,20 +74,22 @@ export async function render(container) {
     <div class="card">
       <div class="card-header"><span class="card-title">Cookies</span></div>
       <p class="text-dim text-sm" style="margin-bottom:14px">
-        Paste your session cookies here. Used for paid/members-only content.
-        Get them from your browser's DevTools → Application → Cookies.
+        Accepts a <strong>path to a cookies.txt file</strong> (Netscape format, exported from your browser)
+        or an inline cookie string.<br>
+        File path example: <code>G:\Agent\Batch-DL\cookies\your-file.txt</code><br>
+        Inline example: <code>_session_id=AbcXyz; f_age_c_1=1</code>
       </p>
       <div class="form-group">
-        <label>Fanbox (FANBOXSESSID=…)</label>
-        <textarea id="s-cookie-fanbox" rows="2">${esc(settings.fanbox_cookie || "")}</textarea>
+        <label>Fanbox cookies</label>
+        <input type="text" id="s-cookie-fanbox" value="${esc(settings.fanbox_cookie || "")}" placeholder="C:\path\to\fanbox-cookies.txt  — or paste inline: FANBOXSESSID=…" />
       </div>
       <div class="form-group">
-        <label>Fantia (paste all cookies: _session_id=…; _nsfwjsconfirmed=…)</label>
-        <textarea id="s-cookie-fantia" rows="2">${esc(settings.fantia_cookie || "")}</textarea>
+        <label>Fantia cookies</label>
+        <input type="text" id="s-cookie-fantia" value="${esc(settings.fantia_cookie || "")}" placeholder="C:\path\to\fantia-cookies.txt  — or paste inline: _session_id=…; f_age_c_1=1" />
       </div>
       <div class="form-group">
-        <label>Pixiv (PHPSESSID=…)</label>
-        <textarea id="s-cookie-pixiv" rows="2">${esc(settings.pixiv_cookie || "")}</textarea>
+        <label>Pixiv cookies</label>
+        <input type="text" id="s-cookie-pixiv" value="${esc(settings.pixiv_cookie || "")}" placeholder="C:\path\to\pixiv-cookies.txt  — or paste inline: PHPSESSID=…" />
       </div>
     </div>
 

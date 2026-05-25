@@ -40,6 +40,9 @@ Downloads/
 *.log
 logs/
 
+# ── Cookies (contain session tokens — never commit) ───────────────────────────
+cookies/
+
 # ── Environment / secrets ─────────────────────────────────────────────────────
 .env
 .env.*

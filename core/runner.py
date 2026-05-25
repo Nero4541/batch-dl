@@ -5,6 +5,7 @@ All gallery-dl interaction goes through CLI — it is never imported as a module
 
 import asyncio
 import json
+import os
 import sys
 from typing import AsyncGenerator, Any
 
@@ -27,17 +28,20 @@ def _build_config_args(settings: dict[str, str], platform: str) -> list[str]:
     cookie_key = f"{platform}_cookie"
     cookie = settings.get(cookie_key, "").strip()
     if cookie:
-        # gallery-dl treats a string cookies value as a file path, not a cookie
-        # header. Parse "name=value; name2=value2" into a JSON dict so gallery-dl
-        # receives a dict and applies the cookies directly.
-        cookie_dict: dict[str, str] = {}
-        for part in cookie.split(";"):
-            part = part.strip()
-            if "=" in part:
-                k, _, v = part.partition("=")
-                cookie_dict[k.strip()] = v.strip()
-        if cookie_dict:
-            args += ["-o", f"extractor.{platform}.cookies={json.dumps(cookie_dict)}"]
+        if os.path.isfile(cookie):
+            # Netscape cookies.txt file — pass path directly; gallery-dl reads it natively
+            args += ["-o", f"extractor.{platform}.cookies={cookie}"]
+        else:
+            # Inline "name=value; name2=value2" string — parse into a JSON dict so
+            # gallery-dl receives a mapping rather than treating it as a file path
+            cookie_dict: dict[str, str] = {}
+            for part in cookie.split(";"):
+                part = part.strip()
+                if "=" in part:
+                    k, _, v = part.partition("=")
+                    cookie_dict[k.strip()] = v.strip()
+            if cookie_dict:
+                args += ["-o", f"extractor.{platform}.cookies={json.dumps(cookie_dict)}"]
 
     rate_key = f"rate_limit_{platform}" if platform in ("fanbox", "fantia") else "rate_limit_other"
     rate = settings.get(rate_key, "0").strip()
@@ -66,7 +70,15 @@ async def scan_url(
       ("error",{"line": str})  — recognisable error line from stderr
     gallery-dl outputs [msg_type, url, keywords] where type 3=Url, 6=Queue.
     """
-    cmd = _base_cmd() + ["--simulate", "--dump-json"] + _build_config_args(settings, platform) + [url]
+    # Append sleep overrides AFTER _build_config_args so they win — scan never
+    # needs to throttle; rate limits are only meaningful during real downloads.
+    cmd = (
+        _base_cmd()
+        + ["--simulate", "--dump-json"]
+        + _build_config_args(settings, platform)
+        + ["-o", "extractor.sleep=0", "-o", "extractor.sleep-request=0"]
+        + [url]
+    )
 
     proc = await asyncio.create_subprocess_exec(
         *cmd,

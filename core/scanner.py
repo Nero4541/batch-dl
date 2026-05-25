@@ -26,6 +26,21 @@ async def scan_creator(creator_db_id: int, ws_broadcast) -> dict[str, Any]:
 
     await ws_broadcast({"type": "scan_start", "creator_id": creator_db_id, "url": url})
 
+    # Pre-flight: warn immediately if no cookie is configured for this platform
+    cookie_val = settings.get(f"{platform}_cookie", "").strip()
+    has_cookie = any("=" in p for p in cookie_val.split(";") if p.strip())
+    if not has_cookie:
+        await ws_broadcast({
+            "type": "scan_log",
+            "creator_id": creator_db_id,
+            "line": (
+                f"[{platform}] WARNING: no cookie configured — "
+                "go to Settings and paste your _session_id cookie. "
+                "Without it, adult content and paid posts will fail."
+            ),
+            "is_error": True,
+        })
+
     posts_seen: dict[str, dict] = {}  # post_id → aggregated metadata
 
     stop_event = asyncio.Event()
