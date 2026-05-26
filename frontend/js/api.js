@@ -40,4 +40,7 @@ export const api = {
   // Settings
   getSettings: () => request("GET", "/api/settings"),
   updateSettings: (updates) => request("PUT", "/api/settings", { updates }),
+
+  // System
+  restart: () => request("POST", "/api/system/restart"),
 };
