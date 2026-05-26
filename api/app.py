@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse
 
 from db.database import init_db
 from api.ws import manager
-from api.routes import creators, scan, downloads, crosscheck, settings
+from api.routes import creators, scan, downloads, crosscheck, settings, system
 
 FRONTEND = Path(__file__).parent.parent / "frontend"
 
@@ -26,6 +26,7 @@ app.include_router(scan.router)
 app.include_router(downloads.router)
 app.include_router(crosscheck.router)
 app.include_router(settings.router)
+app.include_router(system.router)
 
 
 # WebSocket endpoint
