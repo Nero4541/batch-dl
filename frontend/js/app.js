@@ -1,4 +1,6 @@
-import { initWS } from "./ws.js";
+import { initWS, onEvent } from "./ws.js";
+import { api } from "./api.js";
+import { toast } from "./toast.js";
 import { render as renderDashboard,  cleanup as cleanupDashboard  } from "./pages/dashboard.js";
 import { render as renderCreators,   cleanup as cleanupCreators   } from "./pages/creators.js";
 import { render as renderScan,       cleanup as cleanupScan       } from "./pages/scan.js";
@@ -54,6 +56,35 @@ function routeFromHash() {
 
 // Init
 initWS();
+
+// Restart button in topbar
+const restartBtn = document.createElement("button");
+restartBtn.className = "btn btn-sm";
+restartBtn.textContent = "↺ Restart Server";
+restartBtn.onclick = async () => {
+  restartBtn.disabled = true;
+  restartBtn.textContent = "Restarting…";
+  try {
+    await api.restart();
+  } catch (e) {
+    // TypeError = connection dropped because the server process exited — expected.
+    // Any other error (e.g. HTTP 500) means the restart genuinely failed.
+    if (!(e instanceof TypeError)) {
+      restartBtn.disabled = false;
+      restartBtn.textContent = "↺ Restart Server";
+      toast("Restart failed", "error");
+      return;
+    }
+  }
+  toast("Server restarting — reconnecting…", "success");
+  const unsub = onEvent("*", () => {
+    restartBtn.disabled = false;
+    restartBtn.textContent = "↺ Restart Server";
+    toast("Server back online", "success");
+    unsub();
+  });
+};
+document.getElementById("topbar-actions").appendChild(restartBtn);
 
 window.addEventListener("hashchange", () => navigate(routeFromHash()));
 
