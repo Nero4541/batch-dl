@@ -4,6 +4,7 @@ groups metadata by post_id, persists to DB, and emits WebSocket events.
 """
 
 import asyncio
+import os
 from typing import Any
 
 from db import database as db
@@ -28,7 +29,10 @@ async def scan_creator(creator_db_id: int, ws_broadcast) -> dict[str, Any]:
 
     # Pre-flight: warn immediately if no cookie is configured for this platform
     cookie_val = settings.get(f"{platform}_cookie", "").strip()
-    has_cookie = any("=" in p for p in cookie_val.split(";") if p.strip())
+    has_cookie = bool(cookie_val) and (
+        os.path.isfile(cookie_val)
+        or any("=" in p for p in cookie_val.split(";") if p.strip())
+    )
     if not has_cookie:
         await ws_broadcast({
             "type": "scan_log",
